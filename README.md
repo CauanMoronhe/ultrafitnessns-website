@@ -9,6 +9,12 @@
   </p>
 
   <p>
+    <a href="https://ultrafitnessns.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <img src="https://img.shields.io/badge/Acessar_Site_Ao_Vivo-ultrafitnessns.vercel.app-FF6300?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar Site Ao Vivo na Vercel" />
+    </a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/React-19.3-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
     <img src="https://img.shields.io/badge/Vite-8.3-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
     <img src="https://img.shields.io/badge/Bootstrap_CSS-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5 CSS" />
@@ -140,7 +146,7 @@ npm run dev
 
 ## Deploy
 
-O projeto está pronto para hospedagem estática com cabeçalhos de segurança pré-configurados:
+O site está publicado em produção em **[ultrafitnessns.vercel.app](https://ultrafitnessns.vercel.app/)**, com cabeçalhos de segurança pré-configurados:
 - **Vercel:** configuração automática via `vercel.json` (build `npm run build`, saída `dist`).
 - **Cloudflare Pages / Netlify:** cabeçalhos aplicados automaticamente via `public/_headers`.
 

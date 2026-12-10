@@ -1,7 +1,8 @@
 {
   "name": "ultrafitnessns-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Website institucional da Academia Ultra Fitness NS (Nova Serrana - MG) com foco em performance, acessibilidade, privacidade e segurança web.",
   "type": "module",
   "scripts": {
     "dev": "vite",

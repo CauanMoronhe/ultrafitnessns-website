@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import GaleriaCarrossel from './components/GaleriaCarrossel.jsx'
+import ModalLegal from './components/ModalLegal.jsx'
 import {
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
@@ -10,6 +11,7 @@ import './App.css'
 
 function App() {
   const [menuAberto, setMenuAberto] = useState(false)
+  const [modalLegalAtivo, setModalLegalAtivo] = useState(null)
 
   useEffect(() => {
     if (!menuAberto) return
@@ -28,9 +30,16 @@ function App() {
 
   return (
     <>
+      <a href="#conteudo-principal" className="skip-link">
+        Pular para o conteúdo principal
+      </a>
+
       {/* Cabeçalho e Navbar */}
       <header>
-        <nav className="navbar navbar-expand-lg navbar-dark navbar-ultra fixed-top">
+        <nav
+          className="navbar navbar-expand-lg navbar-dark navbar-ultra fixed-top"
+          aria-label="Navegação principal"
+        >
           <div className="container">
             <a
               className="navbar-brand d-flex align-items-center gap-2"
@@ -92,6 +101,7 @@ function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     referrerPolicy="no-referrer"
+                    aria-label="Comece agora falando no Instagram da academia (abre em nova aba)"
                     className="btn btn-navbar-cta w-100"
                     onClick={fecharMenu}
                   >
@@ -105,7 +115,7 @@ function App() {
       </header>
 
       {/* Conteúdo Principal */}
-      <main>
+      <main id="conteudo-principal">
         {/* Seção Inicial: Banner com imagens lado a lado e cortes transversais */}
         <section id="inicio" className="banner-secao">
           <div className="banner-galeria" aria-hidden="true">
@@ -178,6 +188,11 @@ function App() {
                 Av. Europa, 825
               </span>
             </div>
+
+            <p className="planos-nota-legal text-center mb-0">
+              Valores e condições de pagamento confirmados no ato da matrícula na academia. Este
+              site tem caráter informativo e não realiza cobranças online.
+            </p>
           </div>
         </section>
 
@@ -231,6 +246,7 @@ function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       referrerPolicy="no-referrer"
+                      aria-label={`Quero o plano ${plano.nome} pelo Instagram (abre em nova aba)`}
                       className="btn btn-plano w-100 mt-auto"
                     >
                       Quero este plano
@@ -252,6 +268,11 @@ function App() {
                 </div>
               ))}
             </div>
+
+            <p className="planos-nota-legal text-center mb-0">
+              Valores e condições de pagamento confirmados no ato da matrícula na academia. Este
+              site tem caráter informativo e não realiza cobranças online.
+            </p>
           </div>
         </section>
 
@@ -271,6 +292,7 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 referrerPolicy="no-referrer"
+                aria-label="Abrir perfil oficial @ultrafitnessns no Instagram (abre em nova aba)"
                 className="btn btn-instagram d-inline-flex align-items-center justify-content-center gap-2"
               >
                 <svg
@@ -290,6 +312,11 @@ function App() {
                 Atendimento direto pelo Direct no Instagram para matrículas, planos e visitas.
               </p>
             </div>
+
+            <p className="planos-nota-legal text-center mb-0">
+              Valores e condições de pagamento confirmados no ato da matrícula na academia. Este
+              site tem caráter informativo e não realiza cobranças online.
+            </p>
           </div>
         </section>
 
@@ -368,6 +395,7 @@ function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       referrerPolicy="no-referrer"
+                      aria-label="Abrir rota para a Academia Ultra Fitness NS no Google Maps (abre em nova aba)"
                       className="btn btn-mapa-rota"
                     >
                       Abrir no Google Maps
@@ -394,10 +422,10 @@ function App() {
               </div>
 
               {/* Coluna Direita: Mapa do Google Maps */}
-              <div className="col-12 col-lg-7">
-                <div className="ratio ratio-16x9 h-100 shadow-sm mapa-container">
+              <div className="col-12 col-lg-7 d-flex flex-column">
+                <div className="ratio ratio-16x9 flex-grow-1 shadow-sm mapa-container">
                   <iframe
-                    title="Localização Ultra Fitness NS"
+                    title="Mapa de localização da Academia Ultra Fitness NS na Av. Europa, 825 em Nova Serrana - MG"
                     src={GOOGLE_MAPS_EMBED_URL}
                     className="mapa-iframe"
                     loading="lazy"
@@ -407,8 +435,16 @@ function App() {
                     allowFullScreen
                   ></iframe>
                 </div>
+                <p className="mapa-aviso-terceiro mb-0">
+                  Mapa interativo fornecido pelo Google Maps (serviço externo).
+                </p>
               </div>
             </div>
+
+            <p className="planos-nota-legal text-center mb-0">
+              Valores e condições de pagamento confirmados no ato da matrícula na academia. Este
+              site tem caráter informativo e não realiza cobranças online.
+            </p>
           </div>
         </section>
       </main>
@@ -453,12 +489,33 @@ function App() {
             </nav>
           </div>
 
-          <p className="rodape-copy mb-0">
-            © 2026 <strong className="text-white">ACADEMIA ULTRA FITNESS NS</strong> — Nova Serrana,
-            MG. Todos os direitos reservados.
-          </p>
+          <div className="rodape-copy d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+            <p className="mb-0">
+              © 2026 <strong className="text-white">ACADEMIA ULTRA FITNESS NS</strong> — Av. Europa,
+              825, Nova Serrana - MG. Todos os direitos reservados.
+            </p>
+            <div className="rodape-legal-acoes">
+              <button
+                type="button"
+                className="rodape-legal-btn"
+                onClick={() => setModalLegalAtivo('privacidade')}
+              >
+                Aviso de Privacidade (LGPD)
+              </button>
+              <span aria-hidden="true">•</span>
+              <button
+                type="button"
+                className="rodape-legal-btn"
+                onClick={() => setModalLegalAtivo('termos')}
+              >
+                Termos de Uso
+              </button>
+            </div>
+          </div>
         </div>
       </footer>
+
+      <ModalLegal tipo={modalLegalAtivo} onFechar={() => setModalLegalAtivo(null)} />
     </>
   )
 }

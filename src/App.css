@@ -1,7 +1,7 @@
 :root {
   --cor-laranja: #ff6300;
-  --cor-laranja-btn: #dc4f00;
-  --cor-laranja-hover: #bf4400;
+  --cor-laranja-btn: #c94700;
+  --cor-laranja-hover: #a83b00;
   --cor-laranja-texto-claro: #b84300;
   --cor-escuro: #0f0f12;
   --cor-escuro-card: #18181d;
@@ -40,6 +40,27 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--cor-laranja);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background-color: var(--cor-laranja-btn);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: #ffffff;
 }
 
 .texto-laranja {
@@ -863,6 +884,12 @@ button:focus-visible {
   box-shadow: 0 10px 22px rgba(255, 99, 0, 0.35);
 }
 
+.planos-nota-legal {
+  margin-top: 2.5rem;
+  font-size: 0.84rem;
+  color: var(--cor-texto-claro-suave);
+}
+
 /* ===== SEÇÃO DE CONTATO ===== */
 .secao-contato {
   background-color: var(--cor-fundo-claro);
@@ -881,11 +908,9 @@ button:focus-visible {
 .btn-instagram {
   background: linear-gradient(
     45deg,
-    #f09433 0%,
-    #e6683c 25%,
-    #dc2743 50%,
-    #cc2366 75%,
-    #bc1888 100%
+    #b82b78 0%,
+    #c9224a 52%,
+    #b83c14 100%
   );
   color: #ffffff;
   border: none;
@@ -994,6 +1019,13 @@ button:focus-visible {
   border: 0;
 }
 
+.mapa-aviso-terceiro {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  text-align: right;
+}
+
 /* ===== RODAPÉ ===== */
 .rodape-ultra {
   background-color: #09090b;
@@ -1041,7 +1073,144 @@ button:focus-visible {
   padding-top: 1.15rem;
   margin-top: 1.25rem;
   font-size: 0.82rem;
-  color: #9e9eab;
+  color: #a8a8b4;
+}
+
+.rodape-legal-acoes {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.rodape-legal-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.35rem;
+  color: #d4d4de;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rodape-legal-btn:hover,
+.rodape-legal-btn:focus-visible {
+  color: var(--cor-laranja);
+}
+
+/* ===== MODAL LEGAL (PRIVACIDADE / TERMOS) ===== */
+.modal-legal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background-color: rgba(9, 9, 11, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-legal-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  background-color: var(--cor-escuro-card);
+  color: #ffffff;
+  border: 1px solid rgba(255, 99, 0, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.modal-legal-cabecalho {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--cor-borda-escura);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-legal-titulo {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.15rem;
+}
+
+.modal-legal-data {
+  font-size: 0.78rem;
+  color: var(--cor-texto-claro-suave);
+}
+
+.modal-legal-fechar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(15, 15, 18, 0.82);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-legal-fechar:hover {
+  background-color: var(--cor-laranja-btn);
+  border-color: var(--cor-laranja);
+}
+
+.modal-legal-corpo {
+  padding: 1.35rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.modal-legal-subtitulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-laranja);
+  margin-bottom: 0.35rem;
+}
+
+.modal-legal-texto {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e4e4ec;
+  margin: 0;
+}
+
+.modal-legal-rodape {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--cor-borda-escura);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.modal-legal-contato {
+  color: #ffb07a;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.modal-legal-contato:hover {
+  color: #ffffff;
 }
 
 /* ===== RESPONSIVIDADE TABLET E MOBILE ===== */

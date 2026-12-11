@@ -6,6 +6,7 @@ function GaleriaCarrossel() {
   const [pausado, setPausado] = useState(false)
   const [fotoAmpliada, setFotoAmpliada] = useState(null)
   const trilhaRef = useRef(null)
+  const botaoFecharLightboxRef = useRef(null)
 
   const irParaSlide = useCallback((indice) => {
     const total = FOTOS_ESTRUTURA.length
@@ -79,6 +80,9 @@ function GaleriaCarrossel() {
   useEffect(() => {
     if (fotoAmpliada === null) return
 
+    const elementoAnterior = document.activeElement
+    botaoFecharLightboxRef.current?.focus()
+
     const gerenciarTecladoLightbox = (event) => {
       if (event.key === 'Escape') {
         setFotoAmpliada(null)
@@ -96,7 +100,12 @@ function GaleriaCarrossel() {
     }
 
     window.addEventListener('keydown', gerenciarTecladoLightbox)
-    return () => window.removeEventListener('keydown', gerenciarTecladoLightbox)
+    return () => {
+      window.removeEventListener('keydown', gerenciarTecladoLightbox)
+      if (elementoAnterior instanceof HTMLElement) {
+        elementoAnterior.focus()
+      }
+    }
   }, [fotoAmpliada])
 
   const fotoLightboxAtual = fotoAmpliada !== null ? FOTOS_ESTRUTURA[fotoAmpliada] : null
@@ -229,7 +238,7 @@ function GaleriaCarrossel() {
                   />
                 </svg>
               </button>
-              <span className="carrossel-contador">
+              <span className="carrossel-contador" aria-live="polite" aria-atomic="true">
                 {String(slideAtivo + 1).padStart(2, '0')} /{' '}
                 {String(FOTOS_ESTRUTURA.length).padStart(2, '0')}
               </span>
@@ -255,13 +264,12 @@ function GaleriaCarrossel() {
               </button>
             </div>
 
-            <div className="carrossel-indicadores" role="tablist" aria-label="Selecionar foto">
+            <div className="carrossel-indicadores" role="group" aria-label="Selecionar foto">
               {FOTOS_ESTRUTURA.map((foto, indice) => (
                 <button
                   key={foto.id}
                   type="button"
-                  role="tab"
-                  aria-selected={indice === slideAtivo}
+                  aria-current={indice === slideAtivo ? 'true' : undefined}
                   aria-label={`Ir para foto ${indice + 1}: ${foto.titulo}`}
                   className={`carrossel-ponto ${indice === slideAtivo ? 'ativo' : ''}`}
                   onClick={() => irParaSlide(indice)}
@@ -282,6 +290,7 @@ function GaleriaCarrossel() {
         >
           <div className="galeria-lightbox-conteudo" onClick={(event) => event.stopPropagation()}>
             <button
+              ref={botaoFecharLightboxRef}
               type="button"
               className="galeria-lightbox-fechar"
               onClick={() => setFotoAmpliada(null)}

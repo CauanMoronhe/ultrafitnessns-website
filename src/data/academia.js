@@ -57,7 +57,7 @@ export const PLANOS = Object.freeze(
       centavos: ',00',
       formaPagamento: 'Cartão ou Pix',
       dinheiro: 'R$ 100,00 no dinheiro',
-      descricao: 'Acesso livre todos os dias da semana, sem restrições.',
+      descricao: 'Acesso livre todos os dias da semana, dentro do horário de funcionamento.',
     },
     {
       id: 4,

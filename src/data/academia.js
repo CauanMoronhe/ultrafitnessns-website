@@ -18,7 +18,7 @@ export const INSTAGRAM_URL = validateHttpsUrl(
 )
 
 export const GOOGLE_MAPS_DIRECTIONS_URL = validateHttpsUrl(
-  'https://www.google.com/maps/search/?api=1&query=Academia+Ultra+Fitness+Av.+Europa+285+Nova+Serrana+MG',
+  'https://www.google.com/maps/search/?api=1&query=Academia+Ultra+Fitness+Av.+Europa+825+Nova+Serrana+MG',
   '/maps/search/',
 )
 

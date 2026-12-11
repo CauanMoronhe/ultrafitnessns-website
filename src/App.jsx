@@ -175,7 +175,7 @@ function App() {
               </span>
               <span className="banner-destaque-item">
                 <span className="banner-destaque-ponto" aria-hidden="true"></span>
-                Av. Europa, 285
+                Av. Europa, 825
               </span>
             </div>
           </div>
@@ -359,7 +359,7 @@ function App() {
                       Endereço
                     </h3>
                     <p className="endereco-texto">
-                      Av. Europa, 285
+                      Av. Europa, 825
                       <br />
                       Nova Serrana - MG
                     </p>

@@ -9,8 +9,8 @@
   </p>
 
   <p>
-    <a href="https://ultrafitnessns.vercel.app/" target="_blank" rel="noopener noreferrer">
-      <img src="https://img.shields.io/badge/Acessar_Site_Ao_Vivo-ultrafitnessns.vercel.app-FF6300?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar Site Ao Vivo na Vercel" />
+    <a href="https://www.ultrafitnessns.com.br/" target="_blank" rel="noopener noreferrer">
+      <img src="https://img.shields.io/badge/Acessar_Site_Ao_Vivo-www.ultrafitnessns.com.br-FF6300?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar Site Oficial Academia Ultra Fitness NS" />
     </a>
   </p>
 
@@ -146,7 +146,7 @@ npm run dev
 
 ## Deploy
 
-O site está publicado em produção em **[ultrafitnessns.vercel.app](https://ultrafitnessns.vercel.app/)**, com cabeçalhos de segurança pré-configurados:
+O site está publicado em produção em **[www.ultrafitnessns.com.br](https://www.ultrafitnessns.com.br/)**, hospedado na Vercel com cabeçalhos de segurança pré-configurados:
 - **Vercel:** configuração automática via `vercel.json` (build `npm run build`, saída `dist`).
 - **Cloudflare Pages / Netlify:** cabeçalhos aplicados automaticamente via `public/_headers`.
 

@@ -18,12 +18,12 @@ export const INSTAGRAM_URL = validateHttpsUrl(
 )
 
 export const GOOGLE_MAPS_DIRECTIONS_URL = validateHttpsUrl(
-  'https://www.google.com/maps/search/?api=1&query=Academia+Ultra+Fitness+Av.+Europa+825+Nova+Serrana+MG',
+  'https://www.google.com/maps/search/?api=1&query=-19.85257442644418,-44.97903522878068',
   '/maps/search/',
 )
 
 export const GOOGLE_MAPS_EMBED_URL = validateHttpsUrl(
-  'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d500.1142186499767!2d-44.97915967419887!3d-19.852651833071427!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa7570077b6a055%3A0x269abff57297f0e3!2sAcademia%20Ultra%20Fitness!5e1!3m2!1spt-BR!2sbr!4v1796949145977!5m2!1spt-BR!2sbr',
+  'https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1s-19.85257442644418,-44.97903522878068!5e1!6i18!3m1!1spt-BR!5m1!1spt-BR',
   '/maps/embed',
 )
 

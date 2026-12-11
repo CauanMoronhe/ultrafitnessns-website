@@ -23,7 +23,7 @@ export const GOOGLE_MAPS_DIRECTIONS_URL = validateHttpsUrl(
 )
 
 export const GOOGLE_MAPS_EMBED_URL = validateHttpsUrl(
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.0207831013004!2d-44.980793899999995!3d-19.852586999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa7570077b6a055%3A0x269abff57297f0e3!2sAcademia%20Ultra%20Fitness!5e1!3m2!1spt-BR!2sbr!4v1796835350914!5m2!1spt-BR!2sbr',
+  'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d577.8085738383738!2d-44.9805775!3d-19.8525677!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa7570077b6a055%3A0x269abff57297f0e3!2sAcademia%20Ultra%20Fitness!5e1!3m2!1spt-BR!2sbr!4v1796947932131!5m2!1spt-BR!2sbr',
   '/maps/embed',
 )
 

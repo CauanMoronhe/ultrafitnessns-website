@@ -913,25 +913,27 @@ button:focus-visible {
   gap: 0.9rem;
 }
 
-.btn-whatsapp {
-  background-color: #127a3e;
+.btn-telefone {
+  background-color: var(--cor-escuro-card);
   color: #ffffff;
-  border: none;
+  border: 2px solid var(--cor-laranja);
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
   min-height: 52px;
   padding: 0.85rem 2rem;
   font-variant-numeric: tabular-nums;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.btn-whatsapp:hover,
-.btn-whatsapp:active {
-  background-color: #0e6332;
+.btn-telefone:hover,
+.btn-telefone:active {
+  background-color: var(--cor-laranja-btn);
+  border-color: var(--cor-laranja-btn);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(18, 122, 62, 0.32);
+  box-shadow: 0 10px 22px rgba(201, 71, 0, 0.3);
 }
 
 .btn-instagram {
@@ -1327,7 +1329,7 @@ button:focus-visible {
     padding: 2.25rem 1.35rem;
   }
 
-  .contato-acoes .btn-whatsapp,
+  .contato-acoes .btn-telefone,
   .contato-acoes .btn-instagram {
     width: 100%;
   }

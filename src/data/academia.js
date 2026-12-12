@@ -1,6 +1,4 @@
-const ALLOWED_EXTERNAL_HOSTS = Object.freeze(
-  new Set(['www.instagram.com', 'www.google.com', 'wa.me']),
-)
+const ALLOWED_EXTERNAL_HOSTS = Object.freeze(new Set(['www.instagram.com', 'www.google.com']))
 
 function validateHttpsUrl(rawUrl, allowedPathPrefix) {
   const parsed = new URL(rawUrl)
@@ -14,19 +12,16 @@ function validateHttpsUrl(rawUrl, allowedPathPrefix) {
   return parsed.href
 }
 
-export const WHATSAPP_DISPLAY = '(37) 99100-2326'
-
-export function buildWhatsAppUrl(mensagem) {
-  const baseUrl = new URL('https://wa.me/5537991002326')
-  if (typeof mensagem === 'string' && mensagem.trim().length > 0) {
-    baseUrl.searchParams.set('text', mensagem.trim())
+function validateTelUrl(rawUrl) {
+  const parsed = new URL(rawUrl)
+  if (parsed.protocol !== 'tel:' || !/^\+55\d{10,11}$/.test(parsed.pathname)) {
+    throw new Error('Número de telefone inválido.')
   }
-  return validateHttpsUrl(baseUrl.href, '/5537991002326')
+  return parsed.href
 }
 
-export const WHATSAPP_URL = buildWhatsAppUrl(
-  'Olá! Gostaria de mais informações sobre a Academia Ultra Fitness NS.',
-)
+export const TELEFONE_DISPLAY = '(37) 99100-2326'
+export const TELEFONE_URL = validateTelUrl('tel:+5537991002326')
 
 export const INSTAGRAM_URL = validateHttpsUrl(
   'https://www.instagram.com/ultrafitnessns/',

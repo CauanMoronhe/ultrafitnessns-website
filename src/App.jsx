@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import GaleriaCarrossel from './components/GaleriaCarrossel.jsx'
 import ModalLegal from './components/ModalLegal.jsx'
 import {
-  buildWhatsAppUrl,
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
   INSTAGRAM_URL,
   PLANOS,
-  WHATSAPP_DISPLAY,
-  WHATSAPP_URL,
+  TELEFONE_DISPLAY,
+  TELEFONE_URL,
 } from './data/academia.js'
 import './App.css'
 
@@ -100,11 +99,11 @@ function App() {
                 </li>
                 <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
                   <a
-                    href={WHATSAPP_URL}
+                    href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     referrerPolicy="no-referrer"
-                    aria-label="Comece agora falando no WhatsApp da academia (abre em nova aba)"
+                    aria-label="Comece agora falando no Instagram da academia (abre em nova aba)"
                     className="btn btn-navbar-cta w-100"
                     onClick={fecharMenu}
                   >
@@ -245,13 +244,11 @@ function App() {
                     <p className="plano-descricao">{plano.descricao}</p>
 
                     <a
-                      href={buildWhatsAppUrl(
-                        `Olá! Tenho interesse no plano ${plano.nome} da Academia Ultra Fitness NS.`,
-                      )}
+                      href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       referrerPolicy="no-referrer"
-                      aria-label={`Quero o plano ${plano.nome} pelo WhatsApp (abre em nova aba)`}
+                      aria-label={`Quero o plano ${plano.nome} pelo Instagram (abre em nova aba)`}
                       className="btn btn-plano w-100 mt-auto"
                     >
                       Quero este plano
@@ -289,29 +286,29 @@ function App() {
               <h2 className="secao-titulo mb-3">Entre em Contato</h2>
               <p className="secao-subtitulo-claro mb-4">
                 Ficou com alguma dúvida sobre matrículas, planos ou quer conhecer a estrutura de
-                perto? Fale conosco pelo WhatsApp ou pelo nosso Instagram.
+                perto? Ligue para nós ou mande uma mensagem no nosso Instagram.
               </p>
 
               <div className="contato-acoes">
                 <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
-                  aria-label={`Iniciar conversa no WhatsApp ${WHATSAPP_DISPLAY} da Academia Ultra Fitness NS (abre em nova aba)`}
-                  className="btn btn-whatsapp d-inline-flex align-items-center justify-content-center gap-2"
+                  href={TELEFONE_URL}
+                  aria-label={`Ligar para o telefone ${TELEFONE_DISPLAY} da Academia Ultra Fitness NS`}
+                  className="btn btn-telefone d-inline-flex align-items-center justify-content-center gap-2"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="22"
-                    height="22"
+                    width="20"
+                    height="20"
                     fill="currentColor"
                     viewBox="0 0 16 16"
                     aria-hidden="true"
                   >
-                    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+                    <path
+                      fillRule="evenodd"
+                      d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"
+                    />
                   </svg>
-                  <span>WhatsApp {WHATSAPP_DISPLAY}</span>
+                  <span>{TELEFONE_DISPLAY}</span>
                 </a>
 
                 <a
@@ -337,8 +334,8 @@ function App() {
               </div>
 
               <p className="contato-nota">
-                Atendimento direto pelo WhatsApp ({WHATSAPP_DISPLAY}) ou Direct no Instagram para
-                matrículas, planos e visitas.
+                Atendimento pelo telefone {TELEFONE_DISPLAY} ou Direct no Instagram para matrículas,
+                planos e visitas.
               </p>
             </div>
 

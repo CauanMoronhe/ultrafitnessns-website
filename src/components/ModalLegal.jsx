@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { INSTAGRAM_URL } from '../data/academia.js'
+import { INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../data/academia.js'
 
 const CONTEUDO_LEGAL = Object.freeze({
   privacidade: Object.freeze({
@@ -14,12 +14,12 @@ const CONTEUDO_LEGAL = Object.freeze({
       {
         subtitulo: '2. Interações com serviços de terceiros',
         texto:
-          'Para conveniência do visitante, o site incorpora um mapa interativo do Google Maps e disponibiliza links externos para o perfil oficial no Instagram e para rotas no Google Maps. Ao visualizar o mapa ou clicar nesses links, o visitante passa a interagir com plataformas de terceiros (Google e Meta), sujeitas às suas próprias políticas de privacidade e cookies. A hospedagem estática (Vercel) pode registrar logs técnicos padrão de rede (como endereço IP e navegador) estritamente para segurança e entrega do site.',
+          'Para conveniência do visitante, o site incorpora um mapa interativo do Google Maps e disponibiliza links externos para o WhatsApp oficial, perfil no Instagram e rotas no Google Maps. Ao visualizar o mapa ou clicar nesses links, o visitante passa a interagir com plataformas de terceiros (Google e Meta), sujeitas às suas próprias políticas de privacidade e cookies. A hospedagem estática (Vercel) pode registrar logs técnicos padrão de rede (como endereço IP e navegador) estritamente para segurança e entrega do site.',
       },
       {
         subtitulo: '3. Armazenamento, exclusão e direitos do titular (LGPD)',
         texto:
-          'Como este website não armazena banco de dados de visitantes nem coleta dados pessoais diretamente, não há perfil ou histórico pessoal guardado pelo site. Para qualquer dúvida, solicitação de informação ou exercício de direitos previstos no Art. 18 da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), entre em contato pelo Instagram oficial @ultrafitnessns ou presencialmente na Av. Europa, 825 — Nova Serrana, MG.',
+          'Como este website não armazena banco de dados de visitantes nem coleta dados pessoais diretamente, não há perfil ou histórico pessoal guardado pelo site. Para qualquer dúvida, solicitação de informação ou exercício de direitos previstos no Art. 18 da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), entre em contato pelo WhatsApp (37) 99100-2326, pelo Instagram @ultrafitnessns ou presencialmente na Av. Europa, 825 — Nova Serrana, MG.',
       },
       {
         subtitulo: '4. Legislação aplicável',
@@ -50,7 +50,7 @@ const CONTEUDO_LEGAL = Object.freeze({
       {
         subtitulo: '4. Links externos e leis aplicáveis',
         texto:
-          'Os links para Instagram e Google Maps direcionam para ambientes externos independentes. O uso deste site é regido pelas leis brasileiras, incluindo o Marco Civil da Internet (Lei nº 12.965/2014), o Código de Defesa do Consumidor (Lei nº 8.078/1990) e a Lei Brasileira de Inclusão (Lei nº 13.146/2015).',
+          'Os links para WhatsApp, Instagram e Google Maps direcionam para ambientes externos independentes. O uso deste site é regido pelas leis brasileiras, incluindo o Marco Civil da Internet (Lei nº 12.965/2014), o Código de Defesa do Consumidor (Lei nº 8.078/1990) e a Lei Brasileira de Inclusão (Lei nº 13.146/2015).',
       },
     ],
   }),
@@ -130,16 +130,29 @@ function ModalLegal({ tipo, onFechar }) {
         </div>
 
         <div className="modal-legal-rodape">
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            referrerPolicy="no-referrer"
-            className="modal-legal-contato"
-            aria-label="Falar com a Academia Ultra Fitness NS pelo Instagram (abre em nova aba)"
-          >
-            Canal oficial: @ultrafitnessns
-          </a>
+          <div className="modal-legal-canais">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+              className="modal-legal-contato"
+              aria-label={`Falar com a Academia Ultra Fitness NS pelo WhatsApp ${WHATSAPP_DISPLAY} (abre em nova aba)`}
+            >
+              WhatsApp: {WHATSAPP_DISPLAY}
+            </a>
+            <span aria-hidden="true">•</span>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+              className="modal-legal-contato"
+              aria-label="Falar com a Academia Ultra Fitness NS pelo Instagram (abre em nova aba)"
+            >
+              @ultrafitnessns
+            </a>
+          </div>
           <button type="button" className="btn btn-plano" onClick={onFechar}>
             Entendi
           </button>

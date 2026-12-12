@@ -905,6 +905,35 @@ button:focus-visible {
   border-top: 4px solid var(--cor-laranja);
 }
 
+.contato-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.btn-whatsapp {
+  background-color: #127a3e;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 52px;
+  padding: 0.85rem 2rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:active {
+  background-color: #0e6332;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(18, 122, 62, 0.32);
+}
+
 .btn-instagram {
   background: linear-gradient(
     45deg,
@@ -1201,6 +1230,13 @@ button:focus-visible {
   gap: 0.85rem;
 }
 
+.modal-legal-canais {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
 .modal-legal-contato {
   color: #ffb07a;
   font-size: 0.86rem;
@@ -1289,5 +1325,10 @@ button:focus-visible {
 
   .contato-box {
     padding: 2.25rem 1.35rem;
+  }
+
+  .contato-acoes .btn-whatsapp,
+  .contato-acoes .btn-instagram {
+    width: 100%;
   }
 }

@@ -42,7 +42,7 @@ O projeto foi construído priorizando **identidade visual fiel à marca**, **exp
   - Exibe **3 cards** no desktop, **2** no tablet e **1 com arraste nativo (`scroll-snap`)** no mobile.
   - Navegação por setas, indicadores, teclado (`←` / `→`), reprodução automática com pausa ao interagir (respeitando `prefers-reduced-motion`) e modal de visualização ampliada (lightbox).
 - **Tabela de Planos (`Diária`, `Mensal 3x`, `Mensal Todos os Dias`, `Trimestral`, `Semestral` e `Anual`):** ordenação progressiva com tipografia tabular (`tabular-nums`), indicação clara de valores no cartão, Pix e dinheiro, e destaque visual para o plano **Anual**.
-- **Contato Direto:** seção dedicada com CTA para atendimento via Instagram (`@ultrafitnessns`).
+- **Contato Direto:** seção dedicada com CTAs para atendimento via **WhatsApp (`(37) 99100-2326`)** e **Instagram (`@ultrafitnessns`)**.
 - **Localização e Horários:** card estruturado com horários completos, botão direto para traçar rotas no Google Maps e mapa interativo incorporado em `iframe` isolado.
 - **Rodapé Institucional:** identidade da marca, navegação rápida e direitos autorais.
 

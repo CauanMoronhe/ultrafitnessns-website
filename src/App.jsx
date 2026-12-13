@@ -179,7 +179,7 @@ function App() {
             <div className="banner-destaques">
               <span className="banner-destaque-item">
                 <span className="banner-destaque-ponto" aria-hidden="true"></span>
-                Abre a partir das 03:45h
+                Abre a partir das 04:00h
               </span>
               <span className="banner-destaque-item">
                 <span className="banner-destaque-ponto" aria-hidden="true"></span>
@@ -380,7 +380,7 @@ function App() {
                     <div>
                       <div className="horario-linha">
                         <span className="fw-semibold">Segunda a Sexta</span>{' '}
-                        <span className="horario-valor text-end">03:45h às 22:00h</span>
+                        <span className="horario-valor text-end">04:00h às 22:00h</span>
                       </div>
                       <div className="horario-linha">
                         <span className="fw-semibold">Sábado</span>{' '}

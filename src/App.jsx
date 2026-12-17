@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import GaleriaCarrossel from './components/GaleriaCarrossel.jsx'
+import HorariosEspeciais from './components/HorariosEspeciais.jsx'
 import ModalLegal from './components/ModalLegal.jsx'
 import {
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_EMBED_URL,
+  HORARIOS_ESPECIAIS_ATIVOS,
   INSTAGRAM_URL,
   PLANOS,
   TELEFONE_DISPLAY,
@@ -92,6 +94,13 @@ function App() {
                     Contato
                   </a>
                 </li>
+                {HORARIOS_ESPECIAIS_ATIVOS && (
+                  <li className="nav-item">
+                    <a className="nav-link" href="#horarios-especiais" onClick={fecharMenu}>
+                      Fim de Ano
+                    </a>
+                  </li>
+                )}
                 <li className="nav-item">
                   <a className="nav-link" href="#localizacao" onClick={fecharMenu}>
                     Localização e Horários
@@ -346,6 +355,9 @@ function App() {
           </div>
         </section>
 
+        {/* Seção de Horários Especiais de Fim de Ano */}
+        <HorariosEspeciais />
+
         {/* Seção de Localização e Horários de Funcionamento */}
         <section id="localizacao" className="py-5 bg-white">
           <div className="container py-5">
@@ -395,6 +407,16 @@ function App() {
                         <span className="horario-valor text-end">08:00h às 12:00h</span>
                       </div>
                     </div>
+
+                    {HORARIOS_ESPECIAIS_ATIVOS && (
+                      <p className="horario-aviso-especial mb-0">
+                        Período de festas (21/12 a 10/01):{' '}
+                        <a href="#horarios-especiais" className="horario-aviso-especial-link">
+                          ver horários especiais de fim de ano
+                        </a>
+                        .
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -466,11 +488,6 @@ function App() {
                 </p>
               </div>
             </div>
-
-            <p className="planos-nota-legal text-center mb-0">
-              Valores e condições de pagamento confirmados no ato da matrícula na academia. Este
-              site tem caráter informativo e não realiza cobranças online.
-            </p>
           </div>
         </section>
       </main>
@@ -509,6 +526,11 @@ function App() {
               <a href="#contato" className="rodape-link">
                 Contato
               </a>
+              {HORARIOS_ESPECIAIS_ATIVOS && (
+                <a href="#horarios-especiais" className="rodape-link">
+                  Horários de Fim de Ano
+                </a>
+              )}
               <a href="#localizacao" className="rodape-link">
                 Localização e Horários
               </a>

@@ -968,6 +968,187 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+/* ===== SEÇÃO DE HORÁRIOS ESPECIAIS DE FIM DE ANO ===== */
+.secao-horarios-especiais {
+  background-color: var(--cor-escuro);
+  color: #ffffff;
+  border-top: 1px solid var(--cor-borda-escura);
+}
+
+.especial-card {
+  background-color: var(--cor-escuro-card);
+  border: 1px solid rgba(255, 99, 0, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+}
+
+.especial-card-topo {
+  background: linear-gradient(180deg, #25252d 0%, #1c1c22 100%);
+  border-bottom: 2px solid var(--cor-laranja);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.especial-icone {
+  color: var(--cor-laranja);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.especial-mes-titulo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.especial-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.5rem 0.75rem;
+  flex: 1;
+}
+
+.especial-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.especial-linha:last-child {
+  border-bottom: none;
+}
+
+.especial-linha-fechada .especial-data {
+  color: #ff8a8a;
+}
+
+.especial-linha-retorno {
+  background-color: rgba(255, 99, 0, 0.1);
+  margin: 0.35rem -0.75rem 0;
+  padding: 0.9rem 0.75rem;
+  border-radius: 10px;
+  border-bottom: none;
+}
+
+.especial-linha-retorno .especial-subtitulo {
+  color: #ffb07a;
+  font-weight: 600;
+}
+
+.especial-data-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.especial-data {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.especial-subtitulo {
+  font-size: 0.8rem;
+  color: var(--cor-texto-claro-suave);
+}
+
+.especial-horarios-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0.15rem;
+}
+
+.especial-horario {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #f4f4f8;
+  font-variant-numeric: tabular-nums;
+}
+
+.especial-linha-retorno .especial-horario {
+  color: var(--cor-laranja);
+}
+
+.especial-badge-fechada {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ff8a8a;
+  background-color: rgba(255, 107, 107, 0.14);
+  border: 1px solid rgba(255, 138, 138, 0.45);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+}
+
+.especial-aviso-retorno {
+  margin-top: 2.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background-color: var(--cor-escuro-card);
+  border: 1px solid rgba(255, 99, 0, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--cor-texto-claro-suave);
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.especial-aviso-contato {
+  font-size: 0.85rem;
+}
+
+.especial-aviso-link {
+  color: #ffb07a;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.especial-aviso-link:hover,
+.especial-aviso-link:focus-visible {
+  color: #ffffff;
+}
+
+.horario-aviso-especial {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background-color: rgba(255, 99, 0, 0.12);
+  border: 1px solid rgba(255, 99, 0, 0.38);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #e4e4ec;
+}
+
+.horario-aviso-especial-link {
+  color: #ffb07a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.horario-aviso-especial-link:hover,
+.horario-aviso-especial-link:focus-visible {
+  color: #ffffff;
+}
+
 /* ===== SEÇÃO DE LOCALIZAÇÃO E HORÁRIOS ===== */
 .card-horarios {
   background-color: var(--cor-escuro-card);

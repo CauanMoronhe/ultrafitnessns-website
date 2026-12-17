@@ -173,3 +173,71 @@ export const FOTOS_ESTRUTURA = Object.freeze(
     },
   ].map((foto) => Object.freeze(foto)),
 )
+
+export const HORARIOS_ESPECIAIS_ATIVOS = true
+
+export const HORARIOS_FIM_DE_ANO = Object.freeze(
+  [
+    {
+      id: 'dezembro',
+      mes: 'Dezembro',
+      icone: 'relogio',
+      itens: [
+        { id: '21-23-dez', data: '21/12 a 23/12', subtitulo: null, horarios: ['06h às 21h'] },
+        { id: '24-dez', data: '24/12', subtitulo: null, horarios: ['06h às 12h'] },
+        { id: '25-dez', data: '25/12', subtitulo: null, horarios: ['FECHADA'], fechada: true },
+        {
+          id: '26-dez',
+          data: '26/12',
+          subtitulo: 'Sábado',
+          horarios: ['08h às 12h', '14h às 18h'],
+        },
+        { id: '27-dez', data: '27/12', subtitulo: 'Domingo', horarios: ['08h às 12h'] },
+        { id: '28-30-dez', data: '28/12 a 30/12', subtitulo: null, horarios: ['06h às 21h'] },
+        { id: '31-dez', data: '31/12', subtitulo: null, horarios: ['06h às 12h'] },
+      ],
+    },
+    {
+      id: 'janeiro',
+      mes: 'Janeiro',
+      icone: 'calendario',
+      itens: [
+        { id: '01-jan', data: '01/01', subtitulo: null, horarios: ['FECHADA'], fechada: true },
+        {
+          id: '02-jan',
+          data: '02/01',
+          subtitulo: 'Sábado',
+          horarios: ['08h às 12h', '14h às 18h'],
+        },
+        { id: '03-jan', data: '03/01', subtitulo: 'Domingo', horarios: ['08h às 12h'] },
+        { id: '04-08-jan', data: '04/01 a 08/01', subtitulo: null, horarios: ['04:30h às 22h'] },
+        {
+          id: '09-jan',
+          data: '09/01',
+          subtitulo: 'Sábado',
+          horarios: ['08h às 12h', '14h às 18h'],
+        },
+        { id: '10-jan', data: '10/01', subtitulo: 'Domingo', horarios: ['08h às 12h'] },
+        {
+          id: '11-jan',
+          data: '11/01',
+          subtitulo: 'Retorno ao horário normal',
+          horarios: ['04h às 22h'],
+          retornoNormal: true,
+        },
+      ],
+    },
+  ].map((bloco) =>
+    Object.freeze({
+      ...bloco,
+      itens: Object.freeze(
+        bloco.itens.map((item) =>
+          Object.freeze({
+            ...item,
+            horarios: Object.freeze(item.horarios),
+          }),
+        ),
+      ),
+    }),
+  ),
+)
